@@ -1,0 +1,10 @@
+{
+  "animal_micro_parts": [
+    { "id": "amp_fur",           "name_ko": "동물 털/모피 장식",   "text_en": "a tuft of animal fur or hair",       "tier": "L1", "location_hint": "트림/칼라/폼폼" },
+    { "id": "amp_horn_button",   "name_ko": "뿔/뼈 단추",          "text_en": "a button made of horn or bone",      "tier": "L1", "location_hint": "여밈/단추" },
+    { "id": "amp_feather",       "name_ko": "깃털/다운 충전재",    "text_en": "feathers or down filling",           "tier": "L1", "location_hint": "충전재/트림" },
+    { "id": "amp_leather_patch", "name_ko": "가죽 로고 패치",      "text_en": "a small genuine leather logo patch", "tier": "L1", "location_hint": "허리밴드/혀" },
+    { "id": "amp_silk",          "name_ko": "실크 안감",           "text_en": "a glossy silk lining",               "tier": "L2", "location_hint": "안감" },
+    { "id": "amp_wool",          "name_ko": "울 펠트",             "text_en": "a wool felt material",               "tier": "L2", "location_hint": "본체/안감" }
+  ]
+}

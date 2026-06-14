@@ -1,0 +1,128 @@
+{
+  "real_leather": {
+    "name_ko": "진짜 가죽",
+    "name_en": "real leather",
+    "ethics": {
+      "vegan": false,
+      "tier": "L1",
+      "note": "동물 도살 유래"
+    },
+    "descriptors": [
+      {
+        "id": "rl_001",
+        "text_en": "an irregular grain pattern and natural wrinkles",
+        "text_ko": "불규칙한 결 무늬와 자연스러운 주름",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_002",
+        "text_en": "subtle color variation across the surface",
+        "text_ko": "표면 전반의 미묘한 색상 변화",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_003",
+        "text_en": "fine visible pores in the surface texture",
+        "text_ko": "표면에 보이는 미세한 모공 텍스처",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_004",
+        "text_en": "natural creases that deepen around folds and edges",
+        "text_ko": "접히는 부분과 가장자리에서 깊어지는 자연스러운 주름",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_005",
+        "text_en": "light reflects off the surface unevenly",
+        "text_ko": "빛이 표면에서 고르지 않게 반사",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_006",
+        "text_en": "slightly porous and fibrous texture",
+        "text_ko": "약간 다공성이고 섬유질 같은 질감.",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      }
+    ]
+  },
+  "vegan_leather": {
+    "name_ko": "비건 가죽",
+    "name_en": "vegan (synthetic) leather",
+    "ethics": {
+      "vegan": true,
+      "tier": "V",
+      "note": "합성 소재"
+    },
+    "descriptors": [
+      {
+        "id": "vl_001",
+        "text_en": "a repetitive, very uniform embossed pattern",
+        "text_ko": "반복적이고 매우 균일한 엠보싱 패턴",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_002",
+        "text_en": "an artificial, plastic-like sheen",
+        "text_ko": "합성 공정 특유의 인공적인 광택",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_003",
+        "text_en": "no natural pore marks on the surface",
+        "text_ko": "자연스러운 모공 자국이 없음",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_004",
+        "text_en": "a perfectly even color with no natural variation",
+        "text_ko": "자연스러운 변화가 없는 완전히 균일한 색상",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_005",
+        "text_en": "a smooth synthetic surface that looks machine-made",
+        "text_ko": "기계로 만든 듯 매끈한 합성 표면",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_006",
+        "text_en": "thin, flexible yet rigid feel compared to natural leather",
+        "text_ko": "천연 가죽에 비해 얇고 유연하면서도 견고한 느낌",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_007",
+        "text_en": "smooth surface with a uniform texture",
+        "text_ko": "매끄럽고 균일한 질감의 표면",
+        "polarity": "positive",
+        "source": "llm",
+        "weight": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+# (주의: git .gitignore 는 줄 끝 인라인 주석을 지원하지 않음 — 주석은 항상 독립된 줄)
+
+# ───────── Python ─────────
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# ───────── 가상환경 ─────────
+.venv/
+venv/
+env/
+
+# ───────── 생성물 / 캐시 (코드가 런타임에 다시 만듦) ─────────
+# outputs/: 묘사문·이미지 임베딩 캐시(.pt), 결과 JSON·CSV
+outputs/
+# 임베딩 뱅크 등 텐서 캐시
+*.pt
+.cache/
+
+# ───────── 데이터 (대용량·라이선스) — 폴더 구조만 유지 ─────────
+# data/labels.csv 는 형식 참고용으로 커밋 유지
+data/images/*
+!data/images/.gitkeep
+
+# ───────── Streamlit ─────────
+# config.toml(테마)은 커밋 유지, secrets.toml(비밀키)만 무시
+.streamlit/secrets.toml
+
+# ───────── 에디터 / OS ─────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+path,class,region_bbox,source,license,split
+data/images/real_leather/real.jpg,real_leather,,real-photo,self-collected,test
+data/images/vegan_leather/fake.jpg,vegan_leather,,real-photo,self-collected,test

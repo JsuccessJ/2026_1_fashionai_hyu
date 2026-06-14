@@ -1,0 +1,26 @@
+model:
+  name: "hf-hub:Marqo/marqo-fashionSigLIP"   # Phase 0 smoke test에서 동작 확인 후 확정
+  backend: "open_clip"        # open_clip | transformers
+  device: "auto"              # auto | cuda | cuda:0 | cpu
+
+paths:
+  descriptors: "descriptors/descriptors.json"
+  animal_parts: "descriptors/animal_parts.json"
+  ethics_ontology: "descriptors/ethics_ontology.json"
+  text_embeddings_cache: "outputs/embeddings/bank.pt"
+  parts_embeddings_cache: "outputs/embeddings/parts_bank.pt"
+  labels_csv: "data/labels.csv"
+  images_dir: "data/images"
+
+inference:
+  require_region: false       # true면 bbox 없는 요청 거부 (대시보드에선 ROI 권장)
+  evidence_top_k: 3           # 근거 막대 표시 개수
+  include_contrastive: true   # 차순위 클래스의 대표 묘사문을 대조 근거로 포함
+  # 동물부속 플래그 임계(%) — ⚠️ 반드시 val셋에서 튜닝 (명세서 §8.5, §12.3-4)
+  # 실측(Phase 0): 이 백본은 logit_scale=91.86, logit_bias=0.0 → match_pct 가 빠르게 포화됨
+  # (φ=0 → 50%, φ≈0.06 → 99.6%). 따라서 50%는 사실상 모든 항목을 플래그함 → 99.5 로 상향.
+  animal_part_threshold: 99.5
+
+descriptor_generation:
+  n_per_class: 8
+  temperature: 0.7

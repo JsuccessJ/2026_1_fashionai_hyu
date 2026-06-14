@@ -1,0 +1,9 @@
+{
+  "tiers": {
+    "L1": { "vegan": false, "desc": "도살 유래 동물성 소재(가죽·털·깃털·뿔 등)" },
+    "L2": { "vegan": false, "desc": "비도살 동물성 소재(견·모 등)" },
+    "V":  { "vegan": true,  "desc": "합성/식물성 소재" }
+  },
+  "class_to_tier": { "real_leather": "L1", "vegan_leather": "V" },
+  "_note": "L1/L2/V 는 팀 내부 정의 등급이다. 공식 기관(PETA 등) 등급 체계와의 정렬은 별도 확인 필요 (명세서 §6.5)."
+}

@@ -12,6 +12,8 @@
 """
 import argparse
 import csv
+import json
+import re
 
 import torch
 from PIL import Image
@@ -48,6 +50,7 @@ def main():
     ap = argparse.ArgumentParser(description="B0 vs Ours 평가 (§12)")
     ap.add_argument("--split", default="test", choices=["train", "val", "test", "all"])
     ap.add_argument("--config", default=None)
+    ap.add_argument("--tag", default=None, help="결과 파일명 태그")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -82,19 +85,34 @@ def main():
     acc_b0 = correct_b0 / n * 100
     acc_ours = correct_ours / n * 100
 
-    print("\n========== 평가 결과 (§12, split=%s, n=%d) ==========" % (args.split, n))
+    print("\n========== 평가 결과 (§12, model=%s, split=%s, n=%d) =========="
+          % (bb.name, args.split, n))
     print(f"  B0  (클래스명만)      : {acc_b0:6.2f} %")
     print(f"  Ours(CBD 묘사문 평균) : {acc_ours:6.2f} %")
     print(f"  ∆ (Ours − B0)        : {acc_ours - acc_b0:+6.2f} %p")
     print("=====================================================")
 
-    out = resolve(f"outputs/results/eval_{args.split}.csv")
+    tag = args.tag or re.sub(r"[^a-z0-9]+", "_", bb.name.lower()).strip("_")
+    out = resolve(f"outputs/results/eval_{tag}_{args.split}.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["path", "gt", "pred_b0", "pred_ours"])
         w.writeheader()
         w.writerows(records)
     print(f"[eval] per-image 결과 저장 → {out}")
+
+    metrics = {
+        "model": bb.name,
+        "split": args.split,
+        "n": n,
+        "b0_accuracy": round(acc_b0, 4),
+        "cbd_accuracy": round(acc_ours, 4),
+        "delta_percentage_points": round(acc_ours - acc_b0, 4),
+    }
+    metrics_out = resolve(f"outputs/results/metrics_{tag}_{args.split}.json")
+    metrics_out.write_text(
+        json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[eval] metrics 저장 → {metrics_out}")
 
 
 if __name__ == "__main__":

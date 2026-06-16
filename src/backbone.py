@@ -1,6 +1,6 @@
 """백본 모델 로더 (명세서 §5, §9.3).
 
-입력: config.yaml 의 model.name (기본: hf-hub:Marqo/marqo-fashionSigLIP)
+입력: config.yaml 의 model 설정
 출력: Backbone 번들 (model, preprocess, tokenizer, device, logit_scale, logit_bias)
 
 - 모델은 프로세스당 1회만 로드(싱글턴).
@@ -13,9 +13,9 @@ from dataclasses import dataclass
 
 import torch
 
-from .utils import load_config
+from .utils import load_config, resolve
 
-_BUNDLE = None  # 싱글턴 캐시
+_BUNDLES = {}  # 모델 설정별 싱글턴 캐시
 
 
 @dataclass
@@ -37,19 +37,30 @@ def _pick_device(spec: str) -> str:
 
 def get_backbone(cfg: dict | None = None) -> Backbone:
     """백본 싱글턴 반환. 최초 호출 시 모델을 로드한다."""
-    global _BUNDLE
-    if _BUNDLE is not None:
-        return _BUNDLE
-
     import open_clip  # 무거운 import 는 지연
 
     cfg = cfg or load_config()
-    name = cfg["model"]["name"]
-    device = _pick_device(cfg["model"].get("device", "auto"))
+    model_cfg = cfg["model"]
+    name = model_cfg["name"]
+    pretrained = model_cfg.get("pretrained")
+    checkpoint = model_cfg.get("checkpoint")
+    device = _pick_device(model_cfg.get("device", "auto"))
+    cache_key = (name, pretrained, checkpoint, device)
+    if cache_key in _BUNDLES:
+        return _BUNDLES[cache_key]
 
-    print(f"[backbone] loading {name} on {device} ...")
-    model, _, preprocess = open_clip.create_model_and_transforms(name)
+    label = model_cfg.get("label", name)
+    print(f"[backbone] loading {label} on {device} ...")
+    kwargs = {"pretrained": pretrained} if pretrained else {}
+    model, _, preprocess = open_clip.create_model_and_transforms(name, **kwargs)
     tokenizer = open_clip.get_tokenizer(name)
+
+    if checkpoint:
+        checkpoint_path = resolve(checkpoint)
+        blob = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        state_dict = blob.get("CLIP", blob.get("state_dict", blob))
+        model.load_state_dict(state_dict)
+
     model = model.to(device).eval()
 
     # SigLIP: logit_scale(log 저장) + logit_bias. 일반 CLIP: logit_bias 없음 → 0.0
@@ -64,8 +75,10 @@ def get_backbone(cfg: dict | None = None) -> Backbone:
             logit_bias = 0.0
     print(f"[backbone] logit_scale(exp)={logit_scale:.4f}, logit_bias={logit_bias:.4f}")
 
-    _BUNDLE = Backbone(model, preprocess, tokenizer, device, logit_scale, logit_bias, name)
-    return _BUNDLE
+    model_id = label
+    _BUNDLES[cache_key] = Backbone(
+        model, preprocess, tokenizer, device, logit_scale, logit_bias, model_id)
+    return _BUNDLES[cache_key]
 
 
 def smoke_test():

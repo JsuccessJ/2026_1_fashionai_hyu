@@ -1,0 +1,21 @@
+model:
+  label: "OpenFashionCLIP ViT-B/32"
+  name: "ViT-B-32"
+  checkpoint: "outputs/models/finetuned_clip.pt"
+  backend: "open_clip"
+  device: "auto"
+
+paths:
+  descriptors: "descriptors/descriptors.json"
+  animal_parts: "descriptors/animal_parts.json"
+  ethics_ontology: "descriptors/ethics_ontology.json"
+  text_embeddings_cache: "outputs/embeddings/bank_openfashionclip.pt"
+  parts_embeddings_cache: "outputs/embeddings/parts_bank_openfashionclip.pt"
+  labels_csv: "data/labels.csv"
+  images_dir: "data/images"
+
+inference:
+  require_region: false
+  evidence_top_k: 3
+  include_contrastive: true
+  animal_part_threshold: 99.5

@@ -1,0 +1,72 @@
+{
+  "real_leather": {
+    "name_ko": "진짜 가죽",
+    "name_en": "real leather",
+    "ethics": {
+      "vegan": false,
+      "tier": "L1",
+      "note": "동물 도살 유래"
+    },
+    "descriptors": [
+      {
+        "id": "rl_001",
+        "text_en": "a naturally pebbled surface with irregularly shaped cells",
+        "text_ko": "불규칙한 셀 형태의 자연스러운 오돌토돌한 표면",
+        "polarity": "positive",
+        "source": "optimized_openfashionclip_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_002",
+        "text_en": "dense fine grain that remains slightly irregular",
+        "text_ko": "조밀하지만 미세하게 불규칙한 결",
+        "polarity": "positive",
+        "source": "optimized_openfashionclip_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_003",
+        "text_en": "random variations in surface roughness and grain direction",
+        "text_ko": "표면 거칠기와 결 방향의 무작위 변화",
+        "polarity": "positive",
+        "source": "optimized_openfashionclip_train_val_cv",
+        "weight": 1.0
+      }
+    ]
+  },
+  "vegan_leather": {
+    "name_ko": "비건 가죽",
+    "name_en": "vegan (synthetic) leather",
+    "ethics": {
+      "vegan": true,
+      "tier": "V",
+      "note": "합성 소재"
+    },
+    "descriptors": [
+      {
+        "id": "vl_001",
+        "text_en": "perfectly even color with little natural variation",
+        "text_ko": "자연스러운 변화가 거의 없는 완전히 균일한 색상",
+        "polarity": "positive",
+        "source": "optimized_openfashionclip_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_002",
+        "text_en": "a slick glossy surface that looks manufactured",
+        "text_ko": "공산품처럼 보이는 미끄럽고 반짝이는 표면",
+        "polarity": "positive",
+        "source": "optimized_openfashionclip_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_003",
+        "text_en": "a clean coated surface with crisp artificial highlights",
+        "text_ko": "선명한 인공 반사광이 보이는 깨끗한 코팅 표면",
+        "polarity": "positive",
+        "source": "optimized_openfashionclip_train_val_cv",
+        "weight": 1.0
+      }
+    ]
+  }
+}

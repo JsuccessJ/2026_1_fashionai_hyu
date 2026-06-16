@@ -1,0 +1,80 @@
+{
+  "real_leather": {
+    "name_ko": "진짜 가죽",
+    "name_en": "real leather",
+    "ethics": {
+      "vegan": false,
+      "tier": "L1",
+      "note": "동물 도살 유래"
+    },
+    "descriptors": [
+      {
+        "id": "rl_001",
+        "text_en": "natural wrinkles and organic creases of uneven depth",
+        "text_ko": "깊이가 고르지 않은 자연스러운 주름과 접힘",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_002",
+        "text_en": "a supple wrinkled hide surface with rounded folds",
+        "text_ko": "둥근 접힘이 있는 유연하고 주름진 원피 표면",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "rl_003",
+        "text_en": "random variations in surface roughness and grain direction",
+        "text_ko": "표면 거칠기와 결 방향의 무작위 변화",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      }
+    ]
+  },
+  "vegan_leather": {
+    "name_ko": "비건 가죽",
+    "name_en": "vegan (synthetic) leather",
+    "ethics": {
+      "vegan": true,
+      "tier": "V",
+      "note": "합성 소재"
+    },
+    "descriptors": [
+      {
+        "id": "vl_001",
+        "text_en": "a smooth sealed surface with no visible natural pores",
+        "text_ko": "자연 모공이 보이지 않는 매끈하게 코팅된 표면",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_002",
+        "text_en": "an artificial plastic-like glossy coating",
+        "text_ko": "플라스틱처럼 보이는 인공적인 광택 코팅",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_003",
+        "text_en": "regularly spaced bumps pressed into a synthetic surface",
+        "text_ko": "합성 표면에 일정한 간격으로 찍힌 돌기",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      },
+      {
+        "id": "vl_004",
+        "text_en": "a shiny vinyl-like surface with broad reflections",
+        "text_ko": "넓은 반사광이 나타나는 비닐 같은 광택 표면",
+        "polarity": "positive",
+        "source": "optimized_laion_train_val_cv",
+        "weight": 1.0
+      }
+    ]
+  }
+}

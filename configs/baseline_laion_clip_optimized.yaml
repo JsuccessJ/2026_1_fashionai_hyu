@@ -1,0 +1,21 @@
+model:
+  label: "LAION OpenCLIP ViT-B/32 (model-specific descriptors)"
+  name: "ViT-B-32"
+  pretrained: "laion2b_s34b_b79k"
+  backend: "open_clip"
+  device: "auto"
+
+paths:
+  descriptors: "descriptors/descriptors_laion_clip.json"
+  animal_parts: "descriptors/animal_parts.json"
+  ethics_ontology: "descriptors/ethics_ontology.json"
+  text_embeddings_cache: "outputs/embeddings/bank_laion_clip_optimized.pt"
+  parts_embeddings_cache: "outputs/embeddings/parts_bank_laion_clip.pt"
+  labels_csv: "data/labels.csv"
+  images_dir: "data/images"
+
+inference:
+  require_region: false
+  evidence_top_k: 3
+  include_contrastive: true
+  animal_part_threshold: 99.5
